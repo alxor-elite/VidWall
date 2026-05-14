@@ -1,0 +1,28 @@
+appId: com.vidwall.app
+productName: VidWall
+directories:
+  buildResources: resources
+  output: dist
+files:
+  - "!**/.vscode/*"
+  - "!src/*"
+  - "!electron.vite.config.*"
+  - "!{.eslintignore,.eslintrc.cjs,.prettierignore,.prettierrc.yaml,dev-app-update.yml,CHANGELOG.md,README.md}"
+  - "!{tsconfig.json,tsconfig.node.json,tsconfig.web.json}"
+asarUnpack:
+  - "node_modules/better-sqlite3/**"
+  - "node_modules/koffi/**"
+  - "node_modules/ffmpeg-static/**"
+extraResources:
+  - from: resources/icon.png
+    to: icon.png
+win:
+  target:
+    - nsis
+  icon: resources/icon.png
+  signAndEditExecutable: false
+  forceCodeSigning: false
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  deleteAppDataOnUninstall: false
